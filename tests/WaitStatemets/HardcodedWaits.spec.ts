@@ -1,0 +1,20 @@
+import  {test} from '@playwright/test'
+test("hardcodedwait",async({page})=>{
+    await page.goto("https://demoapps.qspiders.com/ui?scenario=1")
+    await page.waitForTimeout(2000)
+    await page.locator("#name").fill("pooja")
+    await page.waitForTimeout(2000)
+    await page.locator("#email").fill("pooja@gmail.com")
+    await page.waitForTimeout(2000)
+    await page.locator("#password").fill("pooja123")
+    await page.waitForTimeout(2000)
+    await page.locator("[type='submit']").click()
+    await page.waitForTimeout(3000)
+})
+test.only("Autosuggestions",async({page})=>{
+    await page.goto("https://www.amazon.in/")
+    await page.locator("#twotabsearchtextbox").fill("bags")
+    await page.waitForTimeout(2000)
+    let auto= await page.locator("[role='gridcell']").allTextContents()
+    console.log(auto)
+})
